@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Crops</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9; /* Light gray background */
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .search-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .search-container input {
+            padding: 10px;
+            margin-right: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .search-container button {
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .search-container button:hover {
+            background-color: #45a049;
+        }
+        .crop-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 0; /* Remove default padding */
+        }
+        .crop-card {
+            background-color: #fff; /* White background for the card */
+            border-radius: 10px;
+            padding: 20px;
+            width: 300px; /* Medium size */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+            border: none; /* No border */
+        }
+        .crop-card:hover {
+            transform: scale(1.05);
+        }
+        .crop-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+        .crop-card h2 {
+            font-size: 1.5em;
+            margin: 10px 0;
+            color: #333;
+        }
+        .crop-card p {
+            margin: 5px 0;
+            color: #555;
+        }
+        .crop-card button {
+            padding: 10px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+        .crop-card button:hover {
+            background-color: #0056b3;
+        }
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 18px;
+            text-decoration: none;
+            color: #007BFF; /* Link color */
+        }
+        a:hover {
+            text-decoration: underline; /* Underline on hover */
+        }
+    </style>
+</head>
+<body>
+    <h1>Available Crops</h1>
+
+    <div class="search-container">
+        <form method="GET">
+            <label for="search-pincode">Search by Pincode:</label>
+            <input type="text" name="search-pincode" id="search-pincode" placeholder="Enter pincode">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <div class="crop-container">
+        {% if crops %}
+            {% for crop in crops %}
+                <div class="crop-card">
+                    <img src="{{ crop.image.url }}" alt="{{ crop.name }}">
+                    <h2>{{ crop.name }}</h2>
+                    <p><strong>Price:</strong> ₹{{ crop.price }}</p>
+                    <p><strong>Pincode:</strong> {{ crop.pincode }}</p>
+                    <p><strong>Description:</strong> {{ crop.description }}</p>
+                    <p><strong>Mobile:</strong> {{ crop.mobile_number }}</p>
+
+                    <form action="{% url 'add_to_cart' crop.id %}" method="POST">
+                        {% csrf_token %}
+                        <button type="submit">Add to Cart</button>
+                    </form>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No crops available for your location.</p>
+        {% endif %}
+    </div>
+
+    <a href="{% url 'view_cart' %}">View Cart</a>
+</body>
+</html>

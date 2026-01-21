@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9; /* Light gray background */
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+        .cart-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .cart-item {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 80%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .cart-item img {
+            width: 120px;
+            height: auto;
+            margin-right: 20px;
+            border-radius: 12px;
+        }
+        .cart-item h2 {
+            font-size: 1.8em;
+            margin: 0 0 10px;
+            color: #34495e;
+        }
+        .cart-item p {
+            margin: 5px 0;
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+        .cart-item .details {
+            display: flex;
+            flex-direction: column;
+            width: 60%;
+        }
+        .cart-item .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .cart-item button {
+            padding: 10px 20px;
+            font-size: 1em;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .cart-item button:hover {
+            background-color: #2980b9;
+        }
+        .cart-item button.remove-btn {
+            background-color: #e74c3c;
+        }
+        .cart-item button.remove-btn:hover {
+            background-color: #c0392b;
+        }
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.2em;
+            text-decoration: none;
+            color: #3498db;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+                width: 90%;
+            }
+            .cart-item img {
+                width: 100%;
+                margin-bottom: 15px;
+            }
+            .cart-item .details {
+                width: 100%;
+            }
+            .cart-item .actions {
+                width: 100%;
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            .cart-item button {
+                width: 48%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Your Cart</h1>
+
+    <div class="cart-container">
+        {% if cart_items %}
+            <ul style="list-style-type: none; padding: 0; width: 100%;">
+                {% for item in cart_items %}
+                    <li class="cart-item">
+                        <img src="{{ item.crop.image.url }}" alt="{{ item.crop.name }}">
+                        <div class="details">
+                            <h2>{{ item.crop.name }}</h2>
+                            <p><strong>Price:</strong> ₹{{ item.crop.price }}</p>
+                            <p><strong>Quantity:</strong> {{ item.quantity }}</p>
+                        </div>
+                        <div class="actions">
+                            <!-- Remove button -->
+                            <form action="{% url 'remove_from_cart' item.id %}" method="POST">
+                                {% csrf_token %}
+                                <button type="submit" class="remove-btn">Remove</button>
+                            </form>
+
+                            <!-- Order button (Redirects to farmer details page) -->
+                            <form action="{% url 'view_farmer_details' item.crop.id %}" method="GET">
+                                <button type="submit">Order</button>
+                            </form>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Your cart is empty.</p>
+        {% endif %}
+    </div>
+
+    <a href="{% url 'display_farmer_crops' %}">Continue Shopping</a>
+</body>
+</html>

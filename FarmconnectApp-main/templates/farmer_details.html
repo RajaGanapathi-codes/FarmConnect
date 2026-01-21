@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Details</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f9; /* Light gray background */
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+        .details-container {
+            background-color: #ffffff;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Shadow for card effect */
+        }
+        .details-container h2 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #34495e;
+            border-bottom: 2px solid #e1e1e1;
+            padding-bottom: 10px;
+        }
+        .details-container p {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            color: #7f8c8d;
+        }
+        .details-container p strong {
+            color: #2c3e50;
+        }
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.2em;
+            text-decoration: none;
+            color: #3498db;
+            padding: 10px 20px;
+            border-radius: 8px;
+            background-color: #ecf0f1;
+            transition: background-color 0.3s ease;
+        }
+        a:hover {
+            background-color: #bdc3c7;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 600px) {
+            .details-container {
+                padding: 20px;
+                width: 90%;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            .details-container h2 {
+                font-size: 1.5em;
+            }
+            .details-container p {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Farmer Details</h1>
+
+    <div class="details-container">
+        <h2>Crop: {{ crop.name }}</h2>
+        <p><strong>Farmer Name:</strong> {{ farmer.name }}</p>
+        <p><strong>Mobile Number:</strong> {{ crop.mobile_number }}</p>
+        <p><strong>Price:</strong> ₹{{ crop.price }}</p>
+        <p><strong>Pincode:</strong> {{ crop.pincode }}</p>
+        <p><strong>Description:</strong> {{ crop.description }}</p>
+    </div>
+
+    <a href="{% url 'view_cart' %}">Back to Cart</a>
+</body>
+</html>
